@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F7F6">
+  <meta name="description" content="从同器共现出发，探索巴蜀符号之间的组合关系、承载器物与出土地分布。">
+  <title>巴蜀符号 · 符号宇宙</title>
+  <link rel="icon" href="assets/symbols/thumbs/036.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/NotoSansSC-Regular-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-universe">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <section class="universe" id="universeView" aria-labelledby="universeTitle">
+    <header class="universe-header">
+      <a class="universe-brand" href="./" id="universeBrand" aria-label="巴蜀符号符号宇宙">
+        <span class="universe-mark" aria-hidden="true">
+          <img src="assets/symbols/light/036.webp" alt="">
+        </span>
+        <span class="universe-brand-copy">
+          <span class="universe-eyebrow">BASHU SYMBOL UNIVERSE</span>
+          <span class="universe-brand-title">巴蜀符号</span>
+        </span>
+      </a>
+      <nav class="universe-nav" aria-label="主导航">
+        <span class="universe-nav-current">符号宇宙</span>
+        <button class="universe-nav-button" id="universeExploreButton" type="button">
+          进入图谱
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"></path></svg>
+        </button>
+        <button class="universe-nav-button" id="universeAboutButton" type="button">数据说明</button>
+      </nav>
+    </header>
+
+    <div class="universe-main">
+      <aside class="universe-intro">
+        <span class="universe-kicker">同器共现 · 关系星图</span>
+        <h1 id="universeTitle">符号<span>宇宙</span></h1>
+        <p class="universe-lede">从同一件器物的共现出发，<br>让 786 件器物上的 258 种符号，<br>自己聚成一片星空。</p>
+        <div class="universe-metrics">
+          <div><b>40</b><span>核心符号</span></div>
+          <div><b id="universeEdgeCount">229</b><span>共现连线</span></div>
+          <div><b>786</b><span>件器物</span></div>
+        </div>
+        <p class="universe-hint"><i aria-hidden="true"></i>移动查看 · 点击进入</p>
+      </aside>
+
+      <div class="universe-stage" id="universeStage">
+        <svg class="universe-svg" id="universeSvg" role="group" aria-labelledby="universeSvgTitle"></svg>
+        <h2 class="sr-only" id="universeSvgTitle">巴蜀符号核心共现关系星图</h2>
+        <div class="universe-stage-note" aria-hidden="true">
+          <span class="universe-note-line"></span>
+          <span>节点大小 = 出现频次 · 线宽 = 共现强度</span>
+        </div>
+      </div>
+
+      <aside class="universe-focus" id="universeFocus" aria-live="polite">
+        <span class="universe-focus-kicker">FOCUS / 当前焦点</span>
+        <div class="universe-focus-head">
+          <div class="universe-focus-disc">
+            <img id="universeFocusImage" src="assets/symbols/light/036.webp" alt="36 号符号">
+          </div>
+          <div class="universe-focus-copy">
+            <p class="universe-focus-id">#<span id="universeFocusNumber">36</span></p>
+            <p class="universe-focus-count" id="universeFocusCount">283 件器物 · 109 种共现</p>
+          </div>
+        </div>
+        <div class="universe-neighbor-head">
+          <span>最常同出</span>
+          <span>件数</span>
+        </div>
+        <div class="universe-neighbors" id="universeNeighbors"></div>
+        <button class="universe-enter" id="universeEnterButton" type="button">
+          进入 <span id="universeEnterNumber">36</span> 号图谱
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"></path></svg>
+        </button>
+        <p class="universe-focus-hint">进入后查看地图、年代与器类构成</p>
+      </aside>
+    </div>
+
+    <footer class="universe-footer">
+      <span>共现 = 同一件器物上同时出现</span>
+      <span>核心 40 / 全部 258 种符号</span>
+      <span>点击任意符号开始探索</span>
+    </footer>
+  </section>
+
+  <div class="app" id="atlasView" inert aria-hidden="true">
+    <header class="topbar">
+      <a class="brand" href="./" id="atlasBrand" aria-label="返回符号宇宙">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/symbols/thumbs/036.webp" alt="">
+        </span>
+        <span class="brand-copy">
+          <span class="eyebrow">BASHU SYMBOL ATLAS</span>
+          <span class="brand-title">巴蜀符号 · 共现图谱</span>
+        </span>
+      </a>
+
+      <div class="topbar-side">
+        <p class="dataset-meta">
+          <span><b>786</b> 件器物</span>
+          <i aria-hidden="true"></i>
+          <span><b>258</b> 种符号</span>
+        </p>
+        <button class="ghost-button universe-link" id="backToUniverse" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="1.5"></circle><circle cx="15" cy="5" r="1.5"></circle><circle cx="11" cy="15.5" r="1.5"></circle><path d="m6.2 6.8 7.3 7.2M6.4 5.4l7.2-.5"></path></svg>
+          符号宇宙
+        </button>
+        <button class="ghost-button" id="aboutButton" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.4"></circle><path d="M10 9v4.1M10 6.25v.15"></path></svg>
+          数据说明
+        </button>
+      </div>
+    </header>
+
+    <section class="timeline" aria-labelledby="timeLabel">
+      <div class="timeline-caption">
+        <span class="section-index">TIME</span>
+        <span id="timeLabel">按年代查看</span>
+      </div>
+
+      <div class="timeline-scroll">
+        <div class="period-list" id="periodList" role="group" aria-label="年代筛选">
+          <button class="period-button is-active" type="button" data-period="all" aria-pressed="true">
+            <span class="period-name">全部</span>
+            <span class="period-count" data-count="all">786</span>
+          </button>
+          <span class="timeline-rule" aria-hidden="true"></span>
+          <!-- period buttons are inserted by app.js -->
+          <button class="period-button period-muted" type="button" data-period="unphased" aria-pressed="false">
+            <span class="period-name">未分期</span>
+            <span class="period-count" data-count="unphased">17</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="play-button" id="playButton" type="button" aria-pressed="false" aria-label="播放时间演变">
+        <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.6 15 10l-8 5.4Z"></path></svg>
+        <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"></path></svg>
+        <span class="play-label">时间播放</span>
+      </button>
+    </section>
+
+    <main class="workspace" id="main">
+      <aside class="panel symbol-panel" aria-labelledby="currentSymbolHeading">
+        <div class="panel-heading symbol-heading">
+          <div>
+            <span class="section-index">00 / 符号</span>
+            <h1 id="currentSymbolHeading">当前符号</h1>
+          </div>
+          <span class="panel-note" id="symbolRankNote">高频符号</span>
+        </div>
+
+        <div class="symbol-hero">
+          <span class="hero-orbit hero-orbit-a" aria-hidden="true"></span>
+          <span class="hero-orbit hero-orbit-b" aria-hidden="true"></span>
+          <button class="hero-image-button" id="heroImageButton" type="button" aria-label="打开全部符号">
+            <span class="hero-image-disc">
+              <img id="heroImage" src="assets/symbols/036.webp" alt="36 号符号">
+            </span>
+            <span class="hero-change">更换</span>
+          </button>
+          <p class="hero-number">#<span id="heroNumber">36</span></p>
+        </div>
+
+        <p class="hero-sentence" id="heroSentence">出现于 786 件器物中的 283 件</p>
+
+        <dl class="stat-strip" aria-live="polite">
+          <div>
+            <dt>器物</dt>
+            <dd id="statArtifacts">283</dd>
+          </div>
+          <div>
+            <dt>共现符号</dt>
+            <dd id="statNeighbors">45</dd>
+          </div>
+          <div>
+            <dt>省级地区</dt>
+            <dd id="statProvinces">6</dd>
+          </div>
+        </dl>
+
+        <p class="top-pair" id="topPair">常与 138 号同出，共 227 件</p>
+
+        <div class="quick-heading">
+          <span>常见符号</span>
+          <button class="text-button" id="allSymbolsButton" type="button">
+            全部 258 种
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"></path></svg>
+          </button>
+        </div>
+        <div class="quick-grid" id="quickGrid" aria-label="常见符号快捷选择"></div>
+
+        <p class="panel-hint">点击符号，共现网络、地图与器类构成将同步更新。</p>
+      </aside>
+
+      <section class="panel network-panel" aria-labelledby="networkHeading">
+        <div class="panel-heading">
+          <div>
+            <span class="section-index">01 / 共现</span>
+            <h2 id="networkHeading">符号共现</h2>
+          </div>
+          <p class="panel-note" id="networkNote">同一器物上的共同出现</p>
+        </div>
+
+        <div class="network-stage" id="networkStage">
+          <svg class="network-svg" id="networkSvg" role="group" aria-labelledby="networkTitle"></svg>
+          <h3 class="sr-only" id="networkTitle">符号共现网络</h3>
+          <div class="network-legend" aria-hidden="true">
+            <span>线宽</span>
+            <i class="legend-line legend-line-thin"></i>
+            <i class="legend-line legend-line-thick"></i>
+            <span>共现器物数</span>
+          </div>
+          <div class="empty-state" id="networkEmpty" hidden>
+            <p>此年代暂无记录</p>
+            <button class="text-button" type="button" data-reset-period>查看全部年代</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel artifact-panel" aria-labelledby="artifactHeading">
+        <div class="panel-heading artifact-heading">
+          <div>
+            <span class="section-index">02 / 器物</span>
+            <h2 id="artifactHeading">器类构成</h2>
+          </div>
+          <p class="panel-note" id="artifactNote">含 36 号符号的器物</p>
+        </div>
+        <div class="artifact-bars" id="artifactBars"></div>
+        <p class="artifact-foot" id="artifactFoot"></p>
+      </section>
+
+      <section class="panel map-panel" aria-labelledby="mapHeading">
+        <div class="panel-heading map-heading">
+          <div>
+            <span class="section-index">03 / 地理</span>
+            <h2 id="mapHeading">出土地分布</h2>
+          </div>
+          <p class="panel-note" id="mapNote">按省级行政区统计</p>
+        </div>
+
+        <div class="map-stage" id="mapStage">
+          <svg class="map-svg" id="mapSvg" viewBox="0 0 520 414" role="group" aria-labelledby="mapTitle"></svg>
+          <h3 class="sr-only" id="mapTitle">巴蜀符号出土地省级分布地图</h3>
+          <div class="map-legend">
+            <span>0</span>
+            <i class="legend-ramp" aria-hidden="true"></i>
+            <span id="mapMaxLabel">176</span>
+          </div>
+          <p class="map-caption">颜色越深，器物件数越多</p>
+          <div class="map-tooltip" id="mapTooltip" role="status" hidden></div>
+        </div>
+
+        <div class="province-block">
+          <div class="province-heading">
+            <span>省级分布</span>
+            <button class="text-button province-clear" id="clearProvince" type="button" hidden>
+              清除定位
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8"></path></svg>
+            </button>
+          </div>
+          <div class="province-grid" id="provinceGrid" aria-live="polite"></div>
+          <p class="unknown-note" id="unknownProvince"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="symbol-dialog" id="symbolDialog" aria-labelledby="symbolDialogTitle">
+    <div class="dialog-top">
+      <div>
+        <span class="section-index">SYMBOL INDEX</span>
+        <h2 id="symbolDialogTitle">全部符号</h2>
+      </div>
+      <button class="icon-button" id="closeSymbolDialog" type="button" aria-label="关闭符号索引">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg>
+      </button>
+    </div>
+    <div class="dialog-tools">
+      <label class="search-box">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="4.9"></circle><path d="m12.4 12.4 4 4"></path></svg>
+        <input id="symbolSearch" type="search" inputmode="numeric" autocomplete="off" placeholder="输入符号编号" aria-label="搜索符号编号">
+      </label>
+      <div class="sort-switch" role="group" aria-label="排序方式">
+        <button class="sort-button is-active" type="button" data-sort="id" aria-pressed="true">按编号</button>
+        <button class="sort-button" type="button" data-sort="count" aria-pressed="false">按频次</button>
+      </div>
+      <span class="dialog-count" id="dialogCount">258 种</span>
+    </div>
+    <div class="symbol-grid" id="symbolGrid"></div>
+  </dialog>
+
+  <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-top">
+      <div>
+        <span class="section-index">ABOUT THE DATA</span>
+        <h2 id="aboutTitle">数据说明</h2>
+      </div>
+      <button class="icon-button" id="closeAboutDialog" type="button" aria-label="关闭数据说明">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg>
+      </button>
+    </div>
+    <div class="about-body">
+      <p class="about-lead">以“同一件器物”为单位，观察巴蜀符号的组合、载体与空间分布。</p>
+      <dl class="about-facts">
+        <div><dt>786</dt><dd>件带符号器物</dd></div>
+        <div><dt>258</dt><dd>种符号</dd></div>
+        <div><dt>689</dt><dd>件可定位到省</dd></div>
+      </dl>
+      <ul class="about-list">
+        <li><b>星图</b>：首页展示出现频次最高的 40 个符号（移动端 18 个），连线表示共同出现至少 4 件器物；选择符号后进入完整图谱。</li>
+        <li><b>共现</b>：两个符号同时出现在一件器物上；网络中的数字为这类器物的件数。</li>
+        <li><b>时间</b>：依原表纪年归并为早、中、中晚、晚、秦、汉；仅记“战国”的器物归入“未分期”。</li>
+        <li><b>省份</b>：优先采用原表省份，缺失时按出土地名称补全；仍有 97 件未知，不绘入地图。点击地图或下方省份，可把器类构成聚焦到该省。</li>
+        <li><b>颜色</b>：表示当前符号、当前年代下该省所含器物的件数，不以面积或出土总量校正。</li>
+      </ul>
+      <p class="about-source">数据由项目提供，据《巴蜀符号集成》整理；省级边界来自阿里云 DataV。页面为静态站点，可直接部署于 GitHub Pages。</p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
